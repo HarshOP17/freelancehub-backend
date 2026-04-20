@@ -43,7 +43,9 @@ const mockUsers = [
 // Routes
 app.post('/api/auth/register', async (req, res) => {
   try {
-    const { username, email, password, role } = req.body;
+    const { username, email, password, role, profile } = req.body;
+    
+    console.log('Registration request:', { username, email, role, profile });
     
     // Check if user exists
     const existingUser = mockUsers.find(u => u.email === email);
@@ -63,13 +65,15 @@ app.post('/api/auth/register', async (req, res) => {
       password: hashedPassword,
       role: role || 'freelancer',
       profile: {
-        firstName: username,
-        lastName: 'User',
+        firstName: profile?.firstName || username,
+        lastName: profile?.lastName || 'User',
         currency: 'INR'
       }
     };
     
     mockUsers.push(newUser);
+    
+    console.log('User created successfully:', newUser.username);
     
     res.status(201).json({
       success: true,
@@ -86,9 +90,10 @@ app.post('/api/auth/register', async (req, res) => {
       }
     });
   } catch (error) {
+    console.error('Registration error:', error);
     res.status(500).json({
       success: false,
-      message: 'Server error'
+      message: 'Server error during registration'
     });
   }
 });
