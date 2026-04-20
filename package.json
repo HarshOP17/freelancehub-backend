@@ -4,8 +4,8 @@
   "description": "Backend for FreelanceHub freelancing platform",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js",
+    "start": "node quick-server.js",
+    "dev": "nodemon quick-server.js",
     "test": "jest"
   },
   "dependencies": {
